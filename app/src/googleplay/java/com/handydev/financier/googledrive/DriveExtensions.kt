@@ -38,30 +38,21 @@ suspend fun <T> DriveRequest<T>.executeWithCoroutines(): T {
  * @return the fetched folderId if existed or the newly created folderId
  */
 fun Drive.fetchOrCreateAppFolder(folderName: String): String {
-    val folderList = getAppFolder()
-
-    var folderExists = false
-    if(folderList.files.isNotEmpty()) {
-        for(folder in folderList) {
-            if((folder as? File)?.name == folderName) {
-                folderExists = true
-                break
-            }
-        }
+    val existingFolderId = getAppFolder().files
+            ?.firstOrNull { it.name == folderName }
+            ?.id
+    if (!existingFolderId.isNullOrEmpty()) {
+        return existingFolderId
     }
 
-    return if (!folderExists) {
-        val fileMetadata = File().apply {
-            name = folderName
-            mimeType = DriveContentType.DRIVE_FOLDER.mimeType
-        }
-        files().create(fileMetadata)
-                .setFields("id")
-                .execute()
-                .id
-    } else {
-        folderList.getFirst().id
+    val fileMetadata = File().apply {
+        name = folderName
+        mimeType = DriveContentType.DRIVE_FOLDER.mimeType
     }
+    return files().create(fileMetadata)
+            .setFields("id")
+            .execute()
+            .id
 }
 
 /**
@@ -139,7 +130,7 @@ fun Drive.getAllFiles(): FileList {
 fun Drive.getAppFolder(): FileList {
     return files().list()
             .setSpaces("drive")
-            .setQ("mimeType = '${DriveContentType.DRIVE_FOLDER.mimeType}'")//Special Drive folder mimeType
+            .setQ("mimeType = '${DriveContentType.DRIVE_FOLDER.mimeType}' and trashed = false")
             .execute()
 }
 
