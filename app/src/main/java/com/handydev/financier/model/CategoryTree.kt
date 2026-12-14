@@ -202,32 +202,39 @@ class CategoryTree<T : CategoryEntity<T>> : Iterable<T> {
 
         fun createFromCache(categories: List<Category>): CategoryTree<Category> {
             val roots = ArrayList<Category>()
-            val addedIds = ArrayList<Long>()
-            fun addCategoryIfNeeded(category: Category, parent: Category?) {
-                if(!addedIds.contains(category.id)) {
-                    addedIds.add(category.id)
-                    if(parent == null) {
-                        roots.add(category)
-                    } else {
-                        parent.addChild(category)
+            var parent: Category? = null
+            val sortedCopies = categories
+                .filter { it.id > 0 }
+                .sortedBy { it.left }
+                .map { src ->
+                    Category().also { copy ->
+                        copy.id = src.id
+                        copy.title = src.title
+                        copy.level = src.level
+                        copy.left = src.left
+                        copy.right = src.right
+                        copy.type = src.type
+                        copy.lastLocationId = src.lastLocationId
+                        copy.lastProjectId = src.lastProjectId
+                        copy.attributes = src.attributes
+                        copy.tag = src.tag
                     }
                 }
-            }
-            fun parseCategoryRecursive(category: Category?, parent: Category?, level: Int) {
-                if(category == null) {
-                    return
+            for (category in sortedCopies) {
+                while (parent != null) {
+                    if (category.left > parent.left && category.right < parent.right) {
+                        parent.addChild(category, false)
+                        break
+                    } else {
+                        parent = parent.parent
+                    }
                 }
-                if(category.title == Category.noCategory().title) {
-                    return
+                if (parent == null) {
+                    roots.add(category)
                 }
-                addCategoryIfNeeded(category, parent)
-                var children = categoriesList.filter { it.left >= category.left && it.right <= category.right && it.id != category.id }
-                for(child in children) {
-                    parseCategoryRecursive(child, category, level + 1)
+                if (category.id > 0 && category.right - category.left > 1) {
+                    parent = category
                 }
-            }
-            for (category in categories) {
-                parseCategoryRecursive(category, null, 0)
             }
             return CategoryTree(roots)
         }
