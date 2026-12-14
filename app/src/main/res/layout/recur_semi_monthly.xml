@@ -13,15 +13,21 @@
 	android:layout_height="wrap_content" android:layout_width="fill_parent">
 	<TextView android:layout_width="wrap_content"
 		android:layout_height="wrap_content" android:text="@string/recur_period_semi_monthly"
-		android:paddingRight="2dp"></TextView>
+		android:textColor="@color/main_text_color"
+		android:paddingRight="2dp" />
 	<EditText android:layout_width="wrap_content"
 		android:layout_height="wrap_content" android:layout_weight="1"
-		android:inputType="number" android:id="@+id/edFirstDay"></EditText>
+		android:textColor="@color/main_text_color"
+		android:backgroundTint="@color/accent_color"
+		android:inputType="number" android:id="@+id/edFirstDay" />
 	<TextView
-        android:layout_width="wrap_content"
+		android:layout_width="wrap_content"
 		android:layout_height="wrap_content" android:text="&amp;"
-		android:paddingLeft="2dp" android:paddingRight="2dp"></TextView>
+		android:textColor="@color/main_text_color"
+		android:paddingLeft="2dp" android:paddingRight="2dp" />
 	<EditText android:layout_width="wrap_content"
 		android:layout_height="wrap_content" android:layout_weight="1"
-		android:inputType="number" android:id="@+id/edSecondDay"></EditText>
+		android:textColor="@color/main_text_color"
+		android:backgroundTint="@color/accent_color"
+		android:inputType="number" android:id="@+id/edSecondDay" />
 </LinearLayout>

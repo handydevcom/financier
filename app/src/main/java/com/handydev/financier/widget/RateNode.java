@@ -8,6 +8,8 @@
 
 package com.handydev.financier.widget;
 
+import com.handydev.financier.activity.UiUtils;
+
 import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.Context;
@@ -169,7 +171,7 @@ public class RateNode {
                     setRate(result.rate);
                     owner.onSuccessfulRateDownload();
                 } else {
-                    Toast.makeText(owner.getActivity(), result.getErrorMessage(), Toast.LENGTH_LONG).show();
+                    UiUtils.makeToast(owner.getActivity(), result.getErrorMessage(), Toast.LENGTH_LONG).show();
                 }
             }
         }

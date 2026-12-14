@@ -15,32 +15,46 @@
 		android:layout_width="fill_parent">
 		<CheckBox android:layout_width="wrap_content"
 			android:layout_height="wrap_content" android:text="@string/day_mon"
-			android:id="@+id/dayMon" android:tag="MON" android:layout_weight="1"></CheckBox>
+			android:textColor="@color/main_text_color"
+			android:buttonTint="@color/accent_color"
+			android:id="@+id/dayMon" android:tag="MON" android:layout_weight="1" />
 		<CheckBox android:layout_width="wrap_content"
 			android:layout_height="wrap_content" android:id="@+id/dayTue"
+			android:textColor="@color/main_text_color"
+			android:buttonTint="@color/accent_color"
 			android:text="@string/day_tue" android:tag="TUE"
-			android:layout_weight="1"></CheckBox>
+			android:layout_weight="1" />
 		<CheckBox android:layout_width="wrap_content"
 			android:layout_height="wrap_content" android:id="@+id/dayWed"
+			android:textColor="@color/main_text_color"
+			android:buttonTint="@color/accent_color"
 			android:text="@string/day_wed" android:tag="WED"
-			android:layout_weight="1"></CheckBox>
+			android:layout_weight="1" />
 	</TableRow>
 	<TableRow android:layout_height="wrap_content"
 		android:layout_width="fill_parent">
 		<CheckBox android:layout_width="wrap_content"
 			android:layout_height="wrap_content" android:layout_weight="1"
-			android:id="@+id/dayThr" android:tag="THR" android:text="@string/day_thr"></CheckBox>
+			android:textColor="@color/main_text_color"
+			android:buttonTint="@color/accent_color"
+			android:id="@+id/dayThr" android:tag="THR" android:text="@string/day_thr" />
 		<CheckBox android:layout_width="wrap_content"
 			android:layout_height="wrap_content" android:layout_weight="1"
-			android:text="@string/day_fri" android:tag="FRI" android:id="@+id/dayFri"></CheckBox>
+			android:textColor="@color/main_text_color"
+			android:buttonTint="@color/accent_color"
+			android:text="@string/day_fri" android:tag="FRI" android:id="@+id/dayFri" />
 		<CheckBox android:layout_width="wrap_content"
 			android:layout_height="wrap_content" android:layout_weight="1"
-			android:id="@+id/daySat" android:tag="SAT" android:text="@string/day_sat"></CheckBox>
+			android:textColor="@color/main_text_color"
+			android:buttonTint="@color/accent_color"
+			android:id="@+id/daySat" android:tag="SAT" android:text="@string/day_sat" />
 	</TableRow>
 	<TableRow android:layout_height="wrap_content"
 		android:layout_width="fill_parent">
 		<CheckBox android:layout_width="wrap_content"
 			android:layout_height="wrap_content" android:layout_weight="1"
-			android:tag="SUN" android:text="@string/day_sun" android:id="@+id/daySun"></CheckBox>
+			android:textColor="@color/main_text_color"
+			android:buttonTint="@color/accent_color"
+			android:tag="SUN" android:text="@string/day_sun" android:id="@+id/daySun" />
 	</TableRow>
 </TableLayout>

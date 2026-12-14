@@ -89,7 +89,7 @@ public class MassOpActivity extends BlotterActivity {
 			.setNegativeButton(R.string.no, null)
 			.show();
 		} else {
-			Toast.makeText(this, R.string.apply_mass_op_zero_count, Toast.LENGTH_SHORT).show();			
+			UiUtils.makeToast(this, R.string.apply_mass_op_zero_count, Toast.LENGTH_SHORT).show();			
 		}
 	}
 

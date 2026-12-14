@@ -10,6 +10,8 @@
  ******************************************************************************/
 package com.handydev.financier.export;
 
+import com.handydev.financier.activity.UiUtils;
+
 import android.app.Activity;
 import androidx.appcompat.app.AlertDialog;
 import android.app.ProgressDialog;
@@ -118,7 +120,7 @@ public abstract class ImportExportAsyncTask extends AsyncTask<String, String, Ob
         }
 
         if (showResultMessage) {
-            Toast.makeText(context, context.getString(R.string.success, message), Toast.LENGTH_LONG).show();
+            UiUtils.makeToast(context, context.getString(R.string.success, message), Toast.LENGTH_LONG).show();
         }
     }
 

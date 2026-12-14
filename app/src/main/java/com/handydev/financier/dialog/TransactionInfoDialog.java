@@ -10,6 +10,8 @@
  ******************************************************************************/
 package com.handydev.financier.dialog;
 
+import com.handydev.financier.activity.UiUtils;
+
 import android.app.Activity;
 import androidx.appcompat.app.AlertDialog;
 import android.app.Dialog;
@@ -70,7 +72,7 @@ public class TransactionInfoDialog {
     public void show(Activity activity, long transactionId, IOTransactionDeleteListener listener) {
         TransactionInfo ti = db.getTransactionInfo(transactionId);
         if (ti == null) {
-            Toast t = Toast.makeText(activity, R.string.no_transaction_found, Toast.LENGTH_LONG);
+            Toast t = UiUtils.makeToast(activity, R.string.no_transaction_found, Toast.LENGTH_LONG);
             t.show();
             return;
         }

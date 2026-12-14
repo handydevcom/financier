@@ -90,7 +90,7 @@ public abstract class AbstractActivity extends AppCompatActivity implements Acti
 
     protected boolean checkSelected(Object value, int messageResId) {
         if (value == null) {
-            Toast.makeText(this, messageResId, Toast.LENGTH_SHORT).show();
+            UiUtils.makeToast(this, messageResId, Toast.LENGTH_SHORT).show();
             return false;
         }
         return true;
@@ -98,7 +98,7 @@ public abstract class AbstractActivity extends AppCompatActivity implements Acti
 
     protected boolean checkSelectedId(long value, int messageResId) {
 		if (value <= 0) {
-			Toast.makeText(this, messageResId, Toast.LENGTH_SHORT).show();
+			UiUtils.makeToast(this, messageResId, Toast.LENGTH_SHORT).show();
 			return false;
 		}
 		return true;

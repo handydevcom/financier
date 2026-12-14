@@ -47,7 +47,7 @@ public class QifImportActivity extends AbstractImportActivity implements Activit
         bOk.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 if (edFilename.getText().toString().equals("")) {
-                    Toast.makeText(QifImportActivity.this, R.string.select_filename, Toast.LENGTH_SHORT).show();
+                    UiUtils.makeToast(QifImportActivity.this, R.string.select_filename, Toast.LENGTH_SHORT).show();
                     return;
                 }
                 Intent data = new Intent();

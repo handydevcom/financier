@@ -1,5 +1,7 @@
 package com.handydev.financier.fragments
 
+import com.handydev.financier.activity.UiUtils
+
 import android.app.Activity
 import androidx.appcompat.app.AlertDialog
 import android.app.ProgressDialog
@@ -279,7 +281,7 @@ class MenuListFragment: ListFragment() {
         if(activity == null) {
             return
         }
-        Toast.makeText(requireActivity(), getString(R.string.google_drive_backup_success, event.fileName), Toast.LENGTH_LONG).show()
+        UiUtils.makeToast(requireActivity(), getString(R.string.google_drive_backup_success, event.fileName), Toast.LENGTH_LONG).show()
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -288,7 +290,7 @@ class MenuListFragment: ListFragment() {
         if(activity == null) {
             return
         }
-        Toast.makeText(requireActivity(), R.string.restore_database_success, Toast.LENGTH_LONG).show()
+        UiUtils.makeToast(requireActivity(), R.string.restore_database_success, Toast.LENGTH_LONG).show()
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -297,13 +299,13 @@ class MenuListFragment: ListFragment() {
         if(activity == null) {
             return
         }
-        Toast.makeText(requireActivity(), getString(R.string.google_drive_connection_failed, event.message), Toast.LENGTH_LONG).show()
+        UiUtils.makeToast(requireActivity(), getString(R.string.google_drive_connection_failed, event.message), Toast.LENGTH_LONG).show()
     }
 
     //@OnActivityResult(RESOLVE_CONNECTION_REQUEST_CODE)
     private fun onConnectionRequest(resultCode: Int) {
         if (resultCode == Activity.RESULT_OK && activity != null) {
-            Toast.makeText(requireActivity(), R.string.google_drive_connection_resolved, Toast.LENGTH_LONG).show()
+            UiUtils.makeToast(requireActivity(), R.string.google_drive_connection_resolved, Toast.LENGTH_LONG).show()
         }
     }
 

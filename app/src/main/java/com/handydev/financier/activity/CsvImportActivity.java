@@ -58,7 +58,7 @@ public class CsvImportActivity extends AbstractImportActivity {
         Button bOk = findViewById(R.id.bOK);
         bOk.setOnClickListener(view -> {
             if (edFilename.getText().toString().equals("")) {
-                Toast.makeText(CsvImportActivity.this, R.string.select_filename, Toast.LENGTH_SHORT).show();
+                UiUtils.makeToast(CsvImportActivity.this, R.string.select_filename, Toast.LENGTH_SHORT).show();
                 return;
             }
             Intent data = new Intent();

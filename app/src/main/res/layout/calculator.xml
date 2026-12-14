@@ -30,6 +30,7 @@
             android:layout_height="wrap_content"
             android:typeface="monospace"
             android:gravity="right"
+            android:textColor="@color/main_text_color"
             android:textSize="20sp" />
 
         <TextView

@@ -215,7 +215,7 @@ public class RecurrenceActivity extends AbstractActivity {
                             .setPositiveButton(R.string.ok, (dialog, which) -> dialog.dismiss())
                             .show();
                 } catch (Exception ex) {
-                    Toast.makeText(this, ex.getClass().getSimpleName() + ":" + ex.getMessage(), Toast.LENGTH_SHORT).show();
+                    UiUtils.makeToast(this, ex.getClass().getSimpleName() + ":" + ex.getMessage(), Toast.LENGTH_SHORT).show();
                 }
             }
             break;

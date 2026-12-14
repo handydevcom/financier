@@ -1,5 +1,7 @@
 package com.handydev.financier.fragments
 
+import com.handydev.financier.activity.UiUtils
+
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -375,7 +377,7 @@ open class BlotterFragment: AbstractListFragment(R.layout.blotter), IOTransactio
                 }
                 MENU_SAVE_AS_TEMPLATE -> {
                     BlotterOperations(requireActivity(), this, db, id, this).duplicateAsTemplate()
-                    Toast.makeText(requireActivity(), R.string.save_as_template_success, Toast.LENGTH_SHORT).show()
+                    UiUtils.makeToast(requireActivity(), R.string.save_as_template_success, Toast.LENGTH_SHORT).show()
                     return true
                 }
             }
@@ -393,7 +395,7 @@ open class BlotterFragment: AbstractListFragment(R.layout.blotter), IOTransactio
         } else {
             getString(R.string.duplicate_success)
         }
-        Toast.makeText(requireActivity(), toastText, Toast.LENGTH_LONG).show()
+        UiUtils.makeToast(requireActivity(), toastText, Toast.LENGTH_LONG).show()
         recreateCursor()
         AccountWidget.updateWidgets(requireActivity())
         return newId

@@ -60,7 +60,7 @@ public class SplitTransferActivity extends AbstractSplitActivity {
         split.fromAmount = rateView.getFromAmount();
         split.toAmount = rateView.getToAmount();
         if (split.fromAccountId == split.toAccountId) {
-            Toast.makeText(this, R.string.select_to_account_differ_from_to_account, Toast.LENGTH_SHORT).show();
+            UiUtils.makeToast(this, R.string.select_to_account_differ_from_to_account, Toast.LENGTH_SHORT).show();
             return false;
         }
         return true;

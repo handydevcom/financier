@@ -284,7 +284,7 @@ public class TransactionActivity extends AbstractTransactionActivity {
         if (categorySelector.isSplitCategorySelected()) {
             long unsplitAmount = calculateUnsplitAmount();
             if (unsplitAmount != 0) {
-                Toast.makeText(this, R.string.unsplit_amount_greater_than_zero, Toast.LENGTH_LONG).show();
+                UiUtils.makeToast(this, R.string.unsplit_amount_greater_than_zero, Toast.LENGTH_LONG).show();
                 return false;
             }
         }
@@ -380,7 +380,7 @@ public class TransactionActivity extends AbstractTransactionActivity {
                 break;
             case R.id.add_split_transfer:
                 if (selectedOriginCurrencyId > 0) {
-                    Toast.makeText(this, R.string.split_transfer_not_supported_yet, Toast.LENGTH_LONG).show();
+                    UiUtils.makeToast(this, R.string.split_transfer_not_supported_yet, Toast.LENGTH_LONG).show();
                     break;
                 }
                 createSplit(true);
