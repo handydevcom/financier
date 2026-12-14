@@ -172,7 +172,7 @@ class AccountActivity : AbstractActivity() {
         val bOK = findViewById<Button>(R.id.bOK)
         bOK.setOnClickListener {
             if (account!!.currency == null) {
-                Toast.makeText(this@AccountActivity, R.string.select_currency, Toast.LENGTH_SHORT)
+                UiUtils.makeToast(this@AccountActivity, R.string.select_currency, Toast.LENGTH_SHORT)
                     .show()
                 return@setOnClickListener
             }
@@ -195,7 +195,7 @@ class AccountActivity : AbstractActivity() {
                 account!!.closingDay = closingDay?.toInt() ?: 0
                 if (account!!.closingDay != 0) {
                     if (account!!.closingDay > 31) {
-                        Toast.makeText(
+                        UiUtils.makeToast(
                             this@AccountActivity,
                             R.string.closing_day_error,
                             Toast.LENGTH_SHORT
@@ -207,7 +207,7 @@ class AccountActivity : AbstractActivity() {
                 account!!.paymentDay = paymentDay?.toInt() ?: 0
                 if (account!!.paymentDay != 0) {
                     if (account!!.paymentDay > 31) {
-                        Toast.makeText(
+                        UiUtils.makeToast(
                             this@AccountActivity,
                             R.string.payment_day_error,
                             Toast.LENGTH_SHORT

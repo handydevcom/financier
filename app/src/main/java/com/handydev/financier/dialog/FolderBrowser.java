@@ -8,6 +8,8 @@
 
 package com.handydev.financier.dialog;
 
+import com.handydev.financier.activity.UiUtils;
+
 import androidx.appcompat.app.AlertDialog;
 import android.app.Dialog;
 import android.app.ListActivity;
@@ -113,7 +115,7 @@ public class FolderBrowser extends ListActivity {
             result = false;
         } finally {
             if (!result) {
-                Toast.makeText(this, R.string.create_new_folder_fail, Toast.LENGTH_LONG).show();
+                UiUtils.makeToast(this, R.string.create_new_folder_fail, Toast.LENGTH_LONG).show();
             }
             browseTo(selectedFolder);
         }

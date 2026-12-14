@@ -86,15 +86,15 @@ public class TransferActivity extends AbstractTransactionActivity {
     @Override
     protected boolean onOKClicked() {
         if (selectedAccountFromId == -1) {
-            Toast.makeText(this, R.string.select_from_account, Toast.LENGTH_SHORT).show();
+            UiUtils.makeToast(this, R.string.select_from_account, Toast.LENGTH_SHORT).show();
             return false;
         }
         if (selectedAccountToId == -1) {
-            Toast.makeText(this, R.string.select_to_account, Toast.LENGTH_SHORT).show();
+            UiUtils.makeToast(this, R.string.select_to_account, Toast.LENGTH_SHORT).show();
             return false;
         }
         if (selectedAccountFromId == selectedAccountToId) {
-            Toast.makeText(this, R.string.select_to_account_differ_from_to_account, Toast.LENGTH_SHORT).show();
+            UiUtils.makeToast(this, R.string.select_to_account_differ_from_to_account, Toast.LENGTH_SHORT).show();
             return false;
         }
         if (checkSelectedEntities()) {

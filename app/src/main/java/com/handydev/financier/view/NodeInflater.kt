@@ -42,6 +42,7 @@ class NodeInflater(var inflater: LayoutInflater) {
             return this
         }
 
+        @JvmOverloads
         fun withLabel(labelId: Int, darkUI: Boolean = false): Builder {
             val labelView = v.findViewById<TextView>(R.id.label)
             labelView.setText(labelId)
@@ -51,27 +52,33 @@ class NodeInflater(var inflater: LayoutInflater) {
             return this
         }
 
-        fun withLabel(labelId: Int): Builder {
-            val labelView = v.findViewById<TextView>(R.id.label)
-            labelView.setText(labelId)
-            return this
-        }
-
-        fun withLabel(label: String?): Builder {
+        @JvmOverloads
+        fun withLabel(label: String?, darkUI: Boolean = false): Builder {
             val labelView = v.findViewById<TextView>(R.id.label)
             labelView.text = label
+            if (darkUI) {
+                labelView.setTextColor(getColorHelper(inflater.context, R.color.main_text_color))
+            }
             return this
         }
 
-        fun withData(labelId: Int): Builder {
+        @JvmOverloads
+        fun withData(labelId: Int, darkUI: Boolean = false): Builder {
             val labelView = v.findViewById<TextView>(R.id.data)
             labelView.setText(labelId)
+            if (darkUI) {
+                labelView.setTextColor(getColorHelper(inflater.context, R.color.main_text_color))
+            }
             return this
         }
 
-        fun withData(label: String?): Builder {
+        @JvmOverloads
+        fun withData(label: String?, darkUI: Boolean = false): Builder {
             val labelView = v.findViewById<TextView>(R.id.data)
             labelView.text = label
+            if (darkUI) {
+                labelView.setTextColor(getColorHelper(inflater.context, R.color.main_text_color))
+            }
             return this
         }
 

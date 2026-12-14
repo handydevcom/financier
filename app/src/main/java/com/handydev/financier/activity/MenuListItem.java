@@ -209,7 +209,7 @@ public enum MenuListItem implements SummaryEntityEnum {
                 activity.startActivity(browserIntent);
             } catch (Exception ex) {
                 //eventually market is not available
-                Toast.makeText(activity, R.string.donate_error, Toast.LENGTH_LONG).show();
+                UiUtils.makeToast(activity, R.string.donate_error, Toast.LENGTH_LONG).show();
             }
         }
 

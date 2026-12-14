@@ -65,7 +65,7 @@ public abstract class AbstractImportActivity extends Activity {
             startActivityForResult(intent, IMPORT_FILENAME_REQUESTCODE);
         } catch (ActivityNotFoundException e) {
             // No compatible file manager was found.
-            Toast.makeText(this, R.string.no_filemanager_installed, Toast.LENGTH_SHORT).show();
+            UiUtils.makeToast(this, R.string.no_filemanager_installed, Toast.LENGTH_SHORT).show();
         }
 
     }

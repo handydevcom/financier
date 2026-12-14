@@ -7,6 +7,8 @@
  */
 package com.handydev.financier.dialog;
 
+import com.handydev.financier.activity.UiUtils;
+
 import androidx.appcompat.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
@@ -50,7 +52,7 @@ public class AccountInfoDialog {
     public void show() {
         Account a = db.getAccount(accountId);
         if (a == null) {
-            Toast t = Toast.makeText(parentActivity, R.string.no_account, Toast.LENGTH_LONG);
+            Toast t = UiUtils.makeToast(parentActivity, R.string.no_account, Toast.LENGTH_LONG);
             t.show();
             return;
         }

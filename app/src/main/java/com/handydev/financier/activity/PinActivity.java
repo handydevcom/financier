@@ -82,13 +82,13 @@ public class PinActivity extends Activity implements PinView.PinListener {
                             setFingerprintStatus(R.string.fingerprint_auth_failed, R.drawable.ic_error_black_48dp, R.color.material_orange);
                             break;
                         case HELP:
-                            Toast.makeText(this, result.getMessage(), Toast.LENGTH_LONG).show();
+                            UiUtils.makeToast(this, result.getMessage(), Toast.LENGTH_LONG).show();
                             break;
                     }
                 },
                 throwable -> {
                     setFingerprintStatus(R.string.fingerprint_error, R.drawable.ic_error_black_48dp, R.color.holo_red_dark);
-                    Toast.makeText(this, throwable.getMessage(), Toast.LENGTH_LONG).show();
+                    UiUtils.makeToast(this, throwable.getMessage(), Toast.LENGTH_LONG).show();
                 }
         );
     }

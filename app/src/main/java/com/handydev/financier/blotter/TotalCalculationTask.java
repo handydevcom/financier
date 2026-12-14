@@ -7,6 +7,8 @@
  */
 package com.handydev.financier.blotter;
 
+import com.handydev.financier.activity.UiUtils;
+
 import android.content.Context;
 import android.os.AsyncTask;
 import android.util.Log;
@@ -47,7 +49,7 @@ public abstract class TotalCalculationTask extends AsyncTask<Object, Total, Tota
 	protected void onPostExecute(Total result) {
 		if (isRunning) {
             if (result.currency == Currency.EMPTY) {
-                Toast.makeText(context, R.string.currency_make_default_warning, Toast.LENGTH_LONG).show();
+                UiUtils.makeToast(context, R.string.currency_make_default_warning, Toast.LENGTH_LONG).show();
             }
             Utils u = new Utils(context);
     	    u.setTotal(totalText, result);

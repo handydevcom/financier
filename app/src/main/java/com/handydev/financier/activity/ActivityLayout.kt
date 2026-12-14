@@ -6,9 +6,11 @@ import android.database.Cursor
 import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
+import androidx.core.graphics.ColorUtils
 import com.handydev.financier.R
 import com.handydev.financier.model.MultiChoiceItem
 import com.handydev.financier.utils.Utils
+import com.handydev.financier.utils.getColorHelper
 import com.handydev.financier.view.NodeInflater
 
 class ActivityLayout(private val inflater: NodeInflater, private val listener: ActivityLayoutListener) {
@@ -135,6 +137,12 @@ class ActivityLayout(private val inflater: NodeInflater, private val listener: A
         filterToggle.setOnClickListener(listener)
         val textView = v.findViewById<TextView>(R.id.data)
         textView.setText(defaultValueResId)
+        if (darkUI) {
+            val mainTextColor = getColorHelper(inflater.inflater.context, R.color.main_text_color)
+            textView.setTextColor(mainTextColor)
+            filterTxt.setTextColor(mainTextColor)
+            filterTxt.setHintTextColor(ColorUtils.setAlphaComponent(mainTextColor, 160))
+        }
         textView.setTag(R.id.bMinus, v.findViewById(clearBtnId))
         textView.tag = v
         return FilterNode(v, v.findViewById(R.id.list_node_row), v.findViewById(R.id.filter_node_row), textView, filterTxt)

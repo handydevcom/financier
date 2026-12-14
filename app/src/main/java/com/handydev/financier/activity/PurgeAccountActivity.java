@@ -90,21 +90,21 @@ public class PurgeAccountActivity extends AbstractActivity {
     private void loadAccount() {
         Intent intent = getIntent();
         if (intent == null) {
-            Toast.makeText(this, "No account specified", Toast.LENGTH_SHORT).show();
+            UiUtils.makeToast(this, "No account specified", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
         long accountId = intent.getLongExtra(ACCOUNT_ID, -1);
         if (accountId <= 0) {
-            Toast.makeText(this, "Invalid account specified", Toast.LENGTH_SHORT).show();
+            UiUtils.makeToast(this, "Invalid account specified", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
         account = db.getAccount(accountId);
         if (account == null) {
-            Toast.makeText(this, "No account found", Toast.LENGTH_SHORT).show();
+            UiUtils.makeToast(this, "No account found", Toast.LENGTH_SHORT).show();
             finish();
         }
     }
@@ -168,7 +168,7 @@ public class PurgeAccountActivity extends AbstractActivity {
         protected void onPostExecute(Exception e) {
             super.onPostExecute(e);
             if (e != null) {
-                Toast.makeText(context, R.string.purge_account_unable_to_do_backup, Toast.LENGTH_LONG).show();
+                UiUtils.makeToast(context, R.string.purge_account_unable_to_do_backup, Toast.LENGTH_LONG).show();
             }
             d.dismiss();
         }

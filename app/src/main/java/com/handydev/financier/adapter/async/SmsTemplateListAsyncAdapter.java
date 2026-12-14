@@ -1,5 +1,7 @@
 package com.handydev.financier.adapter.async;
 
+import com.handydev.financier.activity.UiUtils;
+
 import androidx.appcompat.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
@@ -87,7 +89,7 @@ public class SmsTemplateListAsyncAdapter extends AsyncAdapter<SmsTemplate, SmsTe
             }
             case MENU_DUPLICATE: {
                 if (db.duplicateSmsTemplateBelowOriginal(id) > 0) {
-                    Toast.makeText(activity, R.string.duplicate_sms_template, Toast.LENGTH_LONG).show();
+                    UiUtils.makeToast(activity, R.string.duplicate_sms_template, Toast.LENGTH_LONG).show();
                     reloadAsyncSource();
                 }
                 return true;

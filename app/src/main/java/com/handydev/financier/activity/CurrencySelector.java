@@ -128,7 +128,7 @@ public class CurrencySelector {
             }
         } catch (IOException e) {
             Log.e("Financier", "IO error while reading currencies", e);
-            Toast.makeText(context, e.getClass() + ":" + e.getMessage(), Toast.LENGTH_SHORT).show();
+            UiUtils.makeToast(context, e.getClass() + ":" + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
         return Collections.emptyList();
     }

@@ -404,7 +404,7 @@ public class BlotterActivity extends AbstractListActivity implements IOTransacti
                     return true;
                 case MENU_SAVE_AS_TEMPLATE:
                     new BlotterOperations(this, null, db, id, this).duplicateAsTemplate();
-                    Toast.makeText(this, R.string.save_as_template_success, Toast.LENGTH_SHORT).show();
+                    UiUtils.makeToast(this, R.string.save_as_template_success, Toast.LENGTH_SHORT).show();
                     return true;
             }
         }
@@ -419,7 +419,7 @@ public class BlotterActivity extends AbstractListActivity implements IOTransacti
         } else {
             toastText = getString(R.string.duplicate_success);
         }
-        Toast.makeText(this, toastText, Toast.LENGTH_LONG).show();
+        UiUtils.makeToast(this, toastText, Toast.LENGTH_LONG).show();
         recreateCursor();
         AccountWidget.updateWidgets(BlotterActivity.this);
         return newId;

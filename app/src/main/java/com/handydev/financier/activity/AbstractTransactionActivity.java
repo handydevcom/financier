@@ -319,7 +319,7 @@ public abstract class AbstractTransactionActivity extends AbstractActivity imple
                 .flatMap(uri -> RxImageConverters.uriToFile(this, uri, PicturesUtil.createEmptyImageFile()))
                 .subscribe(
                         file -> selectPicture(file.getName()),
-                        e -> Toast.makeText(AbstractTransactionActivity.this, "Unable to pick up an image: " + e.getMessage(), Toast.LENGTH_LONG).show()
+                        e -> UiUtils.makeToast(AbstractTransactionActivity.this, "Unable to pick up an image: " + e.getMessage(), Toast.LENGTH_LONG).show()
                 ));
     }
 

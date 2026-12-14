@@ -1,5 +1,7 @@
 package com.handydev.financier.fragments
 
+import com.handydev.financier.activity.UiUtils
+
 import android.app.Activity
 import androidx.appcompat.app.AlertDialog
 import android.content.Intent
@@ -199,7 +201,7 @@ class BudgetListFragment: AbstractListFragment(R.layout.budget_list) {
         val b = db!!.load(Budget::class.java, id)
         val recur = b.getRecur()
         if (recur.interval !== RecurInterval.NO_RECUR) {
-            val t: Toast = Toast.makeText(requireActivity(), R.string.edit_recurring_budget, Toast.LENGTH_LONG)
+            val t: Toast = UiUtils.makeToast(requireActivity(), R.string.edit_recurring_budget, Toast.LENGTH_LONG)
             t.show()
         }
         val intent = Intent(requireActivity(), BudgetActivity::class.java)

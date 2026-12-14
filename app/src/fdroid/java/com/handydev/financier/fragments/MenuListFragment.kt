@@ -1,5 +1,7 @@
 package com.handydev.financier.fragments
 
+import com.handydev.financier.activity.UiUtils
+
 import android.app.Activity
 import androidx.appcompat.app.AlertDialog
 import android.app.ProgressDialog
@@ -181,7 +183,7 @@ class MenuListFragment: ListFragment() {
     //@OnActivityResult(RESOLVE_CONNECTION_REQUEST_CODE)
     private fun onConnectionRequest(resultCode: Int) {
         if (resultCode == Activity.RESULT_OK && activity != null) {
-            Toast.makeText(requireActivity(), R.string.google_drive_connection_resolved, Toast.LENGTH_LONG).show()
+            UiUtils.makeToast(requireActivity(), R.string.google_drive_connection_resolved, Toast.LENGTH_LONG).show()
         }
     }
 
