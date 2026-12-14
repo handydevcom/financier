@@ -638,11 +638,17 @@ open class DatabaseAdapter(context: Context?) : MyEntityManager(context) {
 
     private val allCategoriesTree: CategoryTree<Category>
         get() {
+            updateCategoriesCache(false)
             return CategoryTree.createFromCache(CategoriesCache.categoriesList)
         }
 
     val allCategoriesMap: Map<Long, Category>
-        get() = allCategoriesTree.asMap()
+        get() {
+            val map = HashMap(allCategoriesTree.asMap())
+            map[Category.NO_CATEGORY_ID] = noCategory()
+            map[Category.SPLIT_CATEGORY_ID] = splitCategory()
+            return map
+        }
 
     fun getCategoriesList(includeNoCategory: Boolean): List<Category> {
         getCategories(includeNoCategory).use { c -> return categoriesAsList(c) }

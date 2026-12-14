@@ -179,7 +179,7 @@ public class CsvExport extends Export {
 
     public Category getCategoryById(long id) {
         Category category = categoriesMap.get(id);
-        if (category.id == 0) return null;
+        if (category == null || category.id == 0) return null;
         if (category.isSplit()) {
             category.title = "SPLIT";
         }

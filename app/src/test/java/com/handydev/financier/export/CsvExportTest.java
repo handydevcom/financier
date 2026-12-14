@@ -117,6 +117,17 @@ public class CsvExportTest extends AbstractExportTest<CsvExport, CsvExportOption
                 exportAsString(options));
     }
 
+    @Test
+    public void should_export_uncategorized_transaction_with_header_without_empty_output() throws Exception {
+        CsvExportOptions options = new CsvExportOptions(createExportCurrency(), ',', true, false, false, WhereFilter.empty(), false);
+        TransactionBuilder.withDb(db).dateTime(DateTime.date(2011, 8, 5).at(10, 15, 0, 0))
+                .account(a1).amount(-9900).note("Uncategorized expense").create();
+        assertEquals(
+                "date,time,account,amount,currency,original amount,original currency,category,parent,payee,location,project,note\n" +
+                "2011-08-05,10:15:00,My Cash Account,-99.00,SGD,\"\",\"\",\"\",\"\",\"\",\"\",<NO_PROJECT>,Uncategorized expense\n",
+                exportAsString(options));
+    }
+
 
     private Currency createExportCurrency() {
         Currency c = CurrencyBuilder.withDb(db)
