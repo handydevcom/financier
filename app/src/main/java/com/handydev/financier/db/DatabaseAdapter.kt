@@ -279,22 +279,29 @@ open class DatabaseAdapter(context: Context?) : MyEntityManager(context) {
 
     private fun insertAttributes(transactionId: Long, attributes: List<TransactionAttribute>) {
         for (a in attributes) {
-            a.transactionId = transactionId
-            val values = a.toValues()
-            db().insert(DatabaseHelper.TRANSACTION_ATTRIBUTE_TABLE, null, values)
+            if (a.value != null) {
+                a.transactionId = transactionId
+                val values = a.toValues()
+                db().insert(DatabaseHelper.TRANSACTION_ATTRIBUTE_TABLE, null, values)
+            }
         }
     }
 
-    private fun insertAttributes(transactionId: Long, categoryAttributes: Map<Long, String>?) {
-        if (categoryAttributes != null && categoryAttributes.size > 0) {
+    private fun insertAttributes(transactionId: Long, categoryAttributes: Map<Long, String?>?) {
+        if (categoryAttributes != null && categoryAttributes.isNotEmpty()) {
             val attributes: MutableList<TransactionAttribute> = LinkedList()
-            for ((key, value) in categoryAttributes) {
-                val a = TransactionAttribute()
-                a.attributeId = key
-                a.value = value
-                attributes.add(a)
+            for (entry in categoryAttributes.entries) {
+                val value = entry.value
+                if (value != null) {
+                    val a = TransactionAttribute()
+                    a.attributeId = entry.key
+                    a.value = value
+                    attributes.add(a)
+                }
             }
-            insertAttributes(transactionId, attributes)
+            if (attributes.isNotEmpty()) {
+                insertAttributes(transactionId, attributes)
+            }
         }
     }
 
@@ -1082,7 +1089,9 @@ open class DatabaseAdapter(context: Context?) : MyEntityManager(context) {
             while (c.moveToNext()) {
                 val attributeId = c.getLong(TransactionAttributeColumns.Indicies.ATTRIBUTE_ID)
                 val value = c.getString(TransactionAttributeColumns.Indicies.VALUE)
-                attributes[attributeId] = value
+                if (value != null) {
+                    attributes[attributeId] = value
+                }
             }
             attributes
         } finally {
@@ -1099,7 +1108,10 @@ open class DatabaseAdapter(context: Context?) : MyEntityManager(context) {
             while (c.moveToNext()) {
                 val attributeId = c.getLong(TransactionAttributeColumns.Indicies.ATTRIBUTE_ID)
                 val value = c.getString(TransactionAttributeColumns.Indicies.VALUE)
-                attributes[SystemAttribute.forId(attributeId)] = value
+                val systemAttribute = SystemAttribute.forId(attributeId)
+                if (systemAttribute != null && value != null) {
+                    attributes[systemAttribute] = value
+                }
             }
             attributes
         } finally {
