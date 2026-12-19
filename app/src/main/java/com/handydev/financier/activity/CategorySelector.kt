@@ -293,7 +293,9 @@ class CategorySelector<A : AbstractActivity?> @JvmOverloads constructor(private 
                 val o = v.tag
                 if (o is AttributeView) {
                     val ta = o.newTransactionAttribute()
-                    list.add(ta)
+                    if (ta.value != null) {
+                        list.add(ta)
+                    }
                 }
             }
             return list
